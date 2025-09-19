@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Social Media Feed</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f3f7;
+            font-family: 'Montserrat', sans-serif;
+            margin-left: 180px !important; 
+            padding: 0;
+        }
+
+        .post-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 20px 0;
+            width: 100%;
+        }
+
+        .post {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            background: #ffffff;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-2px);
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .user img {
+            width: 45px;
+            height: auto;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4f46e5;
+        }
+
+        .post_caption {
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 400;
+            color: #333;
+        }
+
+        .post_content {
+            position: relative;
+            max-height: 450px;
+            height: auto;
+            width: 100%;
+            aspect-ratio: 4/5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .post_content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post_content video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reactions {
+            display: flex;
+            gap: 25px;
+            padding: 10px 15px;
+            font-size: 22px;
+        }
+
+        .reactions p {
+            margin: 0;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .like,
+        .comment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .reactions a i {
+            color: #4f46e5;
+            transition: color 0.2s ease;
+        }
+
+        .reactions a:hover i {
+            color: #f97316;
+        }
+
+        .story-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow-x: auto;
+            overflow-y: hidden;
+            gap: 10px;
+            width: 100%;
+            max-height: 250px;
+            height: auto;
+            padding: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.159);
+        }
+
+        .story-self-image {
+            position: relative;
+        }
+
+      .add {
+    position: absolute;
+    bottom: -5px;  
+    right: -5px;    
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+        .story-users:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border-radius: 50%;
+        }
+
+        .story-users {
+            border-radius: 50%;
+        }
+
+        
+        header .sidebar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            z-index: 1000;
+            background-color: #fff; 
+        }
+
+        .btmbar {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                margin-left: 175px; 
+            }
+            header .sidebar {
+                display: block ;
+                width: auto ; 
+            }
+            .btmbar {
+                display: none ; 
+            }
+        }
+
+        @media (max-width: 767px) {
+            header .sidebar {
+                display: none ; 
+            }
+            .btmbar {
+                display: block ; 
+            }
+            body {
+                margin: 0 !important;
+                padding-bottom: 60px; 
+            }
+        
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="sidebar">
+            {% include "nav_bar.html" %}
+        </div>
+    </header>
+
+    <main>
+        <div class="container-fluid post-container">
+            <div class="story-container">
+                {% if obj %}
+                <div class="story-self-image">
+                    <a href="">
+                        <img src="{{obj.image.url}}" alt="" style="width: 60px; border-radius: 50%;">
+                    </a>
+                    <a href="{% url 'add_Story' %}">
+                        <div class="add">
+                            <i class="fa-solid fa-plus" style="color: white; background-color: black; padding: 3px; border-radius: 50%;"></i>
+                        </div>
+                    </a>
+                </div>
+                {% for user in user_stories.keys %}
+                <a href="{% url 'view_story' user.id %}">
+                    <div class="story-users">
+                        <img src="{{user.image.url}}" alt="" style="width: 60px; border-radius: 50%;">
+                    </div>
+                </a>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            {% for i in postss %}
+            {% if i.image %}
+            <div class="post">
+                <div class="user">
+                    <a href="{% url 'user_profile_view' i.user.id %}">
+                        <img src="{{i.user.image.url}}" alt="" style="width: clamp(30px, 12vw, 45px); border-radius: 50%; object-fit: cover;">
+                    </a>
+                    <h4 style="font-size: 1.14rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif; font-weight: 500; margin-left: 10px;">
+                        {{i.user.name}}
+                    </h4>
+                </div>
+                <div class="post_content">
+                    <img src="{{i.image.url}}" alt="">
+                </div>
+                <div class="reactions">
+                    <div class="like">
+                        <a href="{% url 'likes' i.id %}" style="color: black;">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                        <p style="font-size: 17px; margin: 0;">{{ i.set_like.count }}</p>
+                    </div>
+                    <div class="comment">
+                        <a href="{% url 'comments' i.id %}" style="color: black;">
+                            <i class="bi bi-chat"></i>
+                        </a>
+                        <p style="font-size: 17px; margin: 0;">{{ i.set_comment.count }}</p>
+                    </div>
+                </div>
+                <div class="post_caption">
+                    <p>{{ i.caption }}</p>
+                    <a href="{% url 'comments' i.id %}" style="color: rgba(0, 0, 0, 0.375); text-decoration: none;">
+                        <p>see all {{ i.set_comment.count }} comments</p>
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if i.video %}
+            <div class="post">
+                <div class="user">
+                    <a href="{% url 'user_profile_view' i.user.id %}">
+                        <img src="{{i.user.image.url}}" alt="" style="width: clamp(35px, 12vw, 50px); border-radius: 50%;">
+                    </a>
+                    <p>{{ i.user.name }}</p>
+                </div>
+                <div class="post_content">
+                    <video controls>
+                        <source src="{{i.video.url}}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="reactions">
+                    <div class="like">
+                        <a href="{% url 'likes' i.id %}" style="color: black;">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                        <p style="font-size: 17px; margin: 0;">{{ i.set_like.count }}</p>
+                    </div>
+                    <div class="comment">
+                        <a href="{% url 'comments' i.id %}" style="color: black;">
+                            <i class="bi bi-chat"></i>
+                        </a>
+                        <p style="font-size: 17px; margin: 0;">{{ i.set_comment.count }}</p>
+                    </div>
+                </div>
+                <div class="post_caption">
+                    <p>{{ i.caption }}</p>
+                    <a href="{% url 'comments' i.id %}" style="color: rgba(0, 0, 0, 0.375); text-decoration: none;">
+                        <p>see all {{ i.set_comment.count }} comments</p>
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            <p>You have reached the end of the feed</p>
+        </div>
+    </main>
+
+    <div class="btmbar">
+        {% include "bottom_bar.html" %}
+    </div>
+
+    <footer>
+        <!-- Footer content -->
+    </footer>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoY9LuELyhlHLLJoC1q114F8CZo5smXKp4YfRvH+8abtTE1"
+        crossorigin="anonymous"></script>
+</body>
+</html>

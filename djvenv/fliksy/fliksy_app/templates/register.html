@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <style>
+        .form {
+            max-width: 350px;
+            width: 100%;
+            background-color: #fff;
+            max-height: 600px;
+            height: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f3f7;
+
+        }
+
+        .inner-form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 80%;
+        }
+
+        .button {
+            padding-top: 20px;
+        }
+
+        .button button {
+            background-color: #4f46e5;
+            color: #f2f3f7;
+            transition: all 0.4s ease;
+        }
+
+        .button button:hover {
+            background-color: #3b35b5;
+            color: white;
+            box-shadow: 0 6px 12px rgba(79, 70, 229, 0.4);
+            transform: translateY(-2px);
+        }
+        p{
+            color: red;
+            font-size: 12px;
+        }
+         @media (min-width: 768px) {
+            body {
+                margin-left: 175px; 
+            }
+            header .sidebar {
+                display: block ;
+                width: auto ; 
+            }
+            .btmbar {
+                display: none ; 
+            }
+        }
+
+        @media (max-width: 767px) {
+            header .sidebar {
+                display: none ; 
+            }
+            .btmbar {
+                display: block ; 
+            }
+            body {
+                margin: 0 ;
+                padding-bottom: 60px; 
+            }
+        
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <!-- place navbar here -->
+    </header>
+    <main>
+        <div class=" container-fluid form-container">
+            <div class="form">
+                <h1 style="margin-bottom: 10px; text-align: center;">Register</h1>
+                <form method="post"  onsubmit="return valid()">
+                    <div class="mb-3">
+                        {% csrf_token %}
+                        <label for="exampleInputEmail1" class="form-label">Name:</label>
+                        <input type="text" class="form-control" id="name" name="name">
+                        <p id="nameerror"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Email:</label>
+                        <input type="email" class="form-control" id="email" name="email">
+                        <p id="mailerror"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Phone Number:</label>
+                        <input type="number" class="form-control" id="phone" name="phone">
+                        <p id="phoneerror"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Gender:</label>
+
+                        <input type="radio" id="male" value="male" name="gender">
+                        <label for="">male</label>
+
+                        <input type="radio" id="female" value="female" name="gender">
+                        <label for="">female</label>
+
+                        <input type="radio" id="other" value="other" name="gender">
+                        <label for="">Other</label>
+
+                        <p id="gendererror"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Password:</label>
+                        <input type="password" class="form-control" id="pass" name="password">
+                        <p id="passerror"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+    </main>
+         <div class="btmbar">
+        {% include "bottom_bar.html" %}
+    </div>
+    <footer>
+        <!-- place footer here -->
+    </footer>
+    <script>
+           function valid(){
+            let email=document.getElementById('email').value
+            let password=document.getElementById('pass').value
+            let name=document.getElementById('name').value
+            let phone=document.getElementById('phone').value
+            let genderElement=document.querySelector('input[name="gender"]:checked')
+            let gender = genderElement ? genderElement.value : '';
+
+            let mailerror=document.getElementById('mailerror')
+            let passerror=document.getElementById('passerror')
+            let nameerror=document.getElementById('nameerror')
+            let phoneerror=document.getElementById('phoneerror')
+            let gendererror=document.getElementById('gendererror')
+
+            mailerror.innerHTML=''
+            passerror.innerHTML=''
+            nameerror.innerHTML=''
+            phoneerror.innerHTML=''
+            gendererror.innerHTML=''
+
+            let valid=true
+            if (email===''){
+                mailerror.innerHTML='Email required'
+                valid=false
+            }
+            if(password===''||password.length<5){
+                passerror.innerHTML='Password must be at least 5 characters long '
+                valid=false
+            }
+            if(phone.length<10){
+                phoneerror.innerHTML='invalid phone number'
+                 valid=false
+            }
+            if (!gender){
+                gendererror.innerHTML='Select a gender'
+                  valid=false
+            }
+            if(name===''){
+                nameerror.innerHTML='name required'
+                  valid=false
+            }
+            return valid
+        }
+    </script>
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Upload Image</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            padding: 70px;
+            margin-left: 175px !important;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                margin-left: 175px;
+            }
+
+            header .sidebar {
+                display: block;
+                width: auto;
+            }
+
+            .btmbar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            header .sidebar {
+                display: none;
+            }
+
+            .btmbar {
+                display: block;
+            }
+
+            body {
+                margin: 0 !important;
+                padding-bottom: 60px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        {% include "nav_bar.html" %}
+    </header>
+    <main>
+        <form method="post" enctype="multipart/form-data" onsubmit="return valid()">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="exampleInputImage" class="form-label">Upload Image</label>
+                <input type="file" class="form-control" id="image" aria-describedby="imageHelp" name="image" accept="image/*">
+                <p id="imageerror" style="color: red;"></p>
+            </div>
+            <div class="mb-3">
+                <label for="caption" class="form-label">Caption</label>
+                <input type="text" class="form-control" id="caption" name="caption">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </main>
+    <div class="btmbar">
+        {% include "bottom_bar.html" %}
+    </div>
+    <footer>
+        <!-- place footer here -->
+    </footer>
+    <script>
+        function valid() {
+            let image = document.getElementById('image').files[0];
+            let valid = true;
+            let imageerror = document.getElementById('imageerror');
+
+            imageerror.innerHTML = '';
+
+            if (!image) {
+                imageerror.innerHTML = "Image is required";
+                valid = false;
+            }
+            alert('post sucessfully uploaded')
+            return valid;
+           
+        }
+    </script>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoY9LuELyhlHLLJoC1q114F8CZo5smXKp4YfRvH+8abtTE1"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

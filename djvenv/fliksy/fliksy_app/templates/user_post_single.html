@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Title</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+        >
+
+        <style>
+   html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f2f3f7;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.post-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    height: auto;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 10px;
+    box-sizing: border-box;
+    
+}
+
+.post {
+    padding: 10px;
+    max-width: 400px;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+    padding: 5px;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.user img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4f46e5;
+}
+
+.post_caption {
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #333;
+}
+
+.post_content {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+}
+
+.post_content img,
+.post_content video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reactions {
+    display: flex;
+    gap: 25px;
+    padding: 10px;
+    font-size: 22px;
+}
+
+.reactions p {
+    margin: 0;
+    font-size: 15px;
+    color: #555;
+}
+
+.like,
+.comment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.reactions a i {
+    color: #4f46e5;
+    transition: color 0.2s ease;
+}
+
+.reactions a:hover i {
+    color: #f97316;
+}
+
+.user p,
+.user h5,
+.post_caption p,
+.post_caption h5 {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.button {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .post {
+        border-radius: 0;
+        padding: 0px;
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        padding-left: 160px !important;
+    }
+    header .sidebar {
+        display: block;
+        width: auto;
+    }
+    .btmbar {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    header .sidebar {
+        display: none;
+    }
+    .btmbar {
+        display: block;
+    }
+    body {
+        margin: 0;
+        padding: 10px;
+    }
+    .post_caption{
+        display: flex;
+        justify-content: space-between;
+    }
+    .post-container {
+        padding-bottom: 50px;
+    }
+}
+        </style>
+    </head>
+
+    <body>
+        <header>
+            {% include "nav_bar.html" %}
+        </header>
+        <main>
+            <div class="container-fluid post-container">
+
+                {% if current_post.image %}
+                <div class="post">
+                    <div class="user">
+                        <img src="{{current_post.user.image.url}}" alt=""
+                             style="width:clamp(35px,12vw,50px); border-radius: 50%; object-fit: cover;">
+                        <p>{{current_post.user.name}}</p>
+                    </div>
+
+                    <div class="post_content">
+                        <img src="{{current_post.image.url}}" alt=""
+                             style="max-width:700px; width:100%; object-fit: cover;">
+                    </div>
+                    <div class="reactions">
+                        <div class="like">
+                            <a href="{% url 'likes' current_post.id %}"><i class="bi bi-hand-thumbs-up"></i></a>
+                            <p style="font-size: 17px;">{{ current_post.set_like.count }}</p>
+                        </div>
+                        <div class="comment">
+                            <a href="{% url 'comments' current_post.id %}"><i class="bi bi-chat"></i></a>
+                            <p style="font-size: 17px;">{{ current_post.set_comment.count }}</p>
+                        </div>
+                    </div>
+                    <div class="post_caption">
+                        <div>
+                        <h5>{{current_post.user.name}}</h5>
+                        <p>{{current_post.caption}}</p>
+                        </div>
+                        
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if current_post.video %}
+                <div class="container-fluid post">
+                    <div class="user">
+                        <img src="{{current_post.user.image.url}}" alt=""
+                             style="width:clamp(35px,12vw,50px); border-radius: 50%;">
+                        <p>{{current_post.user.name}}</p>
+                    </div>
+
+                    <div class="post_content">
+                        <video controls style="max-width:700px; max-height: 600px; height: auto; width:100%; object-fit: contain;">
+                            <source src="{{current_post.video.url}}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="reactions">
+                        <div class="like">
+                            <a href=""><i class="bi bi-hand-thumbs-up"></i></a>
+                            <p style="font-size: 17px;">{{ current_post.set_like.count }}</p>
+                        </div>
+                        <div class="comment">
+                            <a href=""><i class="bi bi-chat"></i></a>
+                            <p style="font-size: 17px;">{{ current_post.set_comment.count }}</p>
+                        </div>
+                    </div>
+                    <div class="post_caption">
+                        <div>
+                        <h5>{{current_post.user.name}}</h5>
+                        <p>{{current_post.caption}}</p>
+                        </div>
+                       
+                    </div>
+                 
+                </div>
+                {% endif %}
+
+            </div>
+        </main>
+
+        <div class="btmbar">
+            {% include "bottom_bar.html" %}
+        </div>
+
+        <footer>
+            <!-- place footer here -->
+        </footer>
+
+        <script>
+            function conformation(){
+                let msg = confirm('Are you sure u need to delete this post')
+                if (msg){
+                    alert('post deleted sucessfully')
+                    return true
+                }
+                return false
+            }
+        </script>
+
+        <!-- Bootstrap JavaScript Libraries -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoY9LuELyhlHLLJoC1q114F8CZo5smXKp4YfRvH+8abtTE1"
+        crossorigin="anonymous"></script> 
+    </body>
+</html>
